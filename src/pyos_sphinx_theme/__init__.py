@@ -181,9 +181,14 @@ def update_config(app):
     if "pyos_site_nav" not in theme_options:
         theme_options["pyos_site_nav"] = copy.deepcopy(PYOS_SITE_NAV)
 
-    if "logo" not in theme_options:
-        # Header is brand purple, so always use the white logo.
+    # Default to the white logo on the purple header while preserving
+    # site-provided images and other logo options.
+    logo = theme_options.get("logo") or {}
+    if isinstance(logo, dict) and not (
+        logo.get("image_light") or logo.get("image_dark")
+    ):
         theme_options["logo"] = {
+            **logo,
             "image_dark": LOGO_WHITE,
             "image_light": LOGO_WHITE,
         }

@@ -26,6 +26,17 @@
     width: auto;
   }
 
+  /* Logo text: `logo.text`, or the site title when there is no logo image.
+   * PyData colors it for a light header. `p` is where PyData 0.25 sets the
+   * color; its main branch sets it on `.navbar-brand` itself. */
+  .navbar-brand,
+  .navbar-brand:visited,
+  .navbar-brand:hover,
+  .navbar-brand:visited:hover,
+  .navbar-brand p {
+    color: var(--color-text-on-dark);
+  }
+
   /* Top-level nav only — exclude .dropdown-item so menu links stay dark */
   .navbar-nav > .nav-item > a.nav-link,
   .navbar-nav > .nav-item > .dropdown-toggle {

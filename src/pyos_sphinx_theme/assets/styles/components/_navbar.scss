@@ -67,6 +67,14 @@
     background-color: transparent;
   }
 
+   /* Keep search icon-only below `xl` to prevent header wrapping
+    * and exceeding --pst-header-height. */
+  @media (min-width: $breakpoint-md-lg) and (max-width: ($breakpoint-xl - 0.02)) {
+    .search-button-field > :not(svg, i) {
+      display: none;
+    }
+  }
+
   /* Dropdown panels: white surface, dark text (Hugo pattern).
    * Specificity must beat pydata's
    * `.bd-header ul.navbar-nav li a.nav-link.dropdown-item`.
@@ -295,6 +303,12 @@
  * and in PyData's mobile drawer below the site nav.
  */
 .bd-header .navbar-header-items .pyos-docs-nav {
+  display: none;
+}
+
+/* Hide the empty wrapper to prevent nav misalignment and early wrapping.
+ * Keep this rule separate for browsers without :has(). */
+.bd-header .navbar-header-items .navbar-item:has(> .pyos-docs-nav) {
   display: none;
 }
 
